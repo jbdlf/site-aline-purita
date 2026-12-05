@@ -1,0 +1,21 @@
+---
+import { contato, local } from '../data/site';
+---
+
+<nav class="sociais" aria-label="Contatos e redes">
+  <a class="social" href={contato.instagramLink} target="_blank" rel="noopener noreferrer" aria-label={`Instagram ${contato.instagramUsuario}`}>
+    <svg aria-hidden="true"><use href="#i-ig"></use></svg>
+  </a>
+  <a class="social" href={contato.whatsappLink} target="_blank" rel="noopener noreferrer" aria-label={`WhatsApp ${contato.telefoneExibicao}`} data-wa>
+    <svg aria-hidden="true"><use href="#i-wa"></use></svg>
+  </a>
+  <a class="social" href={local.mapsLink} target="_blank" rel="noopener noreferrer" aria-label={`Abrir o ${local.nome} no Google Maps`}>
+    <svg aria-hidden="true"><use href="#i-pin"></use></svg>
+  </a>
+  <a class="social" href={contato.emailLink} aria-label={`E-mail ${contato.email}`}>
+    <svg aria-hidden="true"><use href="#i-mail"></use></svg>
+  </a>
+  <a class="social" href={contato.vcfCaminho} download={contato.vcfArquivo} type="text/vcard" aria-label="Salvar contato na agenda (.vcf)" data-vcf>
+    <svg aria-hidden="true"><use href="#i-vcf"></use></svg>
+  </a>
+</nav>

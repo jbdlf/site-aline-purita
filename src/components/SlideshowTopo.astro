@@ -1,0 +1,86 @@
+---
+import Foto from './Foto.astro';
+import { slides, local } from '../data/site';
+import { LARGURAS } from '../lib/fotos';
+import type { TipoPlaceholder } from './FotoPlaceholder.astro';
+
+// 14 bolhas suaves com posições determinísticas (mesma semente do Protótipo C),
+// geradas no build para não depender de JavaScript.
+let semente = 7;
+const rnd = () => {
+  semente = (semente * 9301 + 49297) % 233280;
+  return semente / 233280;
+};
+const bolhas = Array.from({ length: 14 }, () => {
+  const tam = 6 + Math.round(rnd() * 20);
+  return [
+    `--x:${(4 + rnd() * 88).toFixed(1)}%`,
+    `--y:${(8 + rnd() * 62).toFixed(1)}%`,
+    `--s:${tam}px`,
+    `--d:${(7 + rnd() * 7).toFixed(1)}s`,
+    `--t:${(-rnd() * 8).toFixed(1)}s`,
+    `--dx:${(rnd() * 28 - 14).toFixed(0)}px`,
+  ].join(';');
+});
+---
+
+<header class="hero" id="slideshow" aria-roledescription="carrossel" aria-label={`Imagens do ${local.nome}`}>
+  {
+    slides.map((s, i) => (
+      <div
+        class:list={['cena', { ativa: i === 0 }]}
+        data-legenda={s.legenda}
+        role="group"
+        aria-roledescription="slide"
+        aria-label={`${i + 1} de ${slides.length}`}
+        aria-hidden={i === 0 ? 'false' : 'true'}
+      >
+        <Foto
+          nome={s.foto}
+          placeholder={`cena-${i + 1}` as TipoPlaceholder}
+          alt={s.legenda}
+          larguras={LARGURAS.slide}
+          sizes="(min-width: 860px) 46vw, 100vw"
+          carregamento={i === 0 ? 'eager' : 'lazy'}
+          prioridade={i === 0}
+        />
+      </div>
+    ))
+  }
+
+  <div class="bolhas" aria-hidden="true">
+    {bolhas.map((estilo) => <span class="bolha" style={estilo} />)}
+  </div>
+
+  <div class="pontos" role="group" aria-label="Controles da galeria de fundo">
+    {
+      slides.map((_, i) => (
+        <button
+          type="button"
+          data-slide={i}
+          aria-label={`Imagem ${i + 1} de ${slides.length}`}
+          aria-current={i === 0 ? 'true' : 'false'}
+        />
+      ))
+    }
+    <button
+      type="button"
+      class="pausar"
+      id="pausar-slides"
+      aria-pressed="false"
+      aria-label="Pausar troca de imagens"
+      title="Pausar troca de imagens"
+    >
+      <svg viewBox="0 0 10 10" aria-hidden="true">
+        <rect x="1.5" y="1" width="2.4" height="8" rx="0.8"></rect>
+        <rect x="6.1" y="1" width="2.4" height="8" rx="0.8"></rect>
+      </svg>
+    </button>
+  </div>
+
+  <div class="legenda">
+    <span class="eyebrow">{local.nome} · {local.cidade}/{local.uf}</span>
+    <p>Naturalidade em primeiro lugar</p>
+    <small id="legenda-cena" aria-live="polite">{slides[0]?.legenda}</small>
+  </div>
+</header>

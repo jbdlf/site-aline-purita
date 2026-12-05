@@ -1,0 +1,14 @@
+---
+import { pessoa, local } from '../data/site';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <p class="marca">© {ano} {pessoa.nome} — {pessoa.subtitulo}</p>
+  <p class="registro">{pessoa.identificacao}</p>
+  <p class="aviso">
+    {local.nome} · {local.rua} – {local.bairro}, {local.cidade}/{local.uf}. Conteúdo informativo: todo procedimento
+    depende de avaliação individualizada.
+  </p>
+</footer>

@@ -1,0 +1,13 @@
+# Dependências e build
+node_modules/
+dist/
+.astro/
+
+# Variáveis de ambiente (o token do Cloudflare Web Analytics fica no painel do Pages)
+.env*
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+*.log
+.idea/

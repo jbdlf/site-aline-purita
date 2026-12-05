@@ -1,0 +1,30 @@
+---
+/**
+ * Folha deslizante (bottom sheet no celular, modal centralizado no desktop).
+ * Sem JavaScript, abre por :target (o banner aponta para #id). Com JavaScript,
+ * src/scripts/folhas.ts cuida de abrir, fechar (botão, fundo, ESC, arrastar a alça,
+ * botão Voltar do celular) e prender o foco dentro da folha.
+ */
+interface Props {
+  id: string;
+  eyebrow: string;
+  titulo: string;
+}
+
+const { id, eyebrow, titulo } = Astro.props;
+const idTitulo = `t-${id}`;
+---
+
+<section class="sheet" id={id} role="dialog" aria-modal="true" aria-labelledby={idTitulo} tabindex="-1">
+  <div class="sheet-topo" data-alca>
+    <div class="alca" aria-hidden="true"></div>
+    <span class="eyebrow">{eyebrow}</span>
+    <h2 id={idTitulo}>{titulo}</h2>
+    <a class="fechar" href="#principal" data-fechar aria-label="Fechar" role="button">
+      <svg aria-hidden="true"><use href="#i-x"></use></svg>
+    </a>
+  </div>
+  <div class="sheet-corpo">
+    <slot />
+  </div>
+</section>

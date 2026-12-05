@@ -1,0 +1,136 @@
+---
+import '../styles/global.css';
+import { site, pessoa, contato, local, procedimentos } from '../data/site';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+}
+
+const { titulo = site.titulo, descricao = site.descricao } = Astro.props;
+
+const canonico = new URL(Astro.url.pathname, site.url).href;
+const ogImagem = new URL(site.ogImagem, site.url).href;
+const tokenAnalytics = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN?.trim();
+
+const endereco = {
+  '@type': 'PostalAddress',
+  streetAddress: local.rua,
+  addressLocality: local.cidade,
+  addressRegion: local.uf,
+  postalCode: local.cep,
+  addressCountry: local.pais,
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'HealthAndBeautyBusiness',
+  '@id': `${site.url}/#negocio`,
+  name: pessoa.nome,
+  alternateName: `${pessoa.nome} · ${pessoa.subtitulo}`,
+  description: site.descricao,
+  slogan: pessoa.subtitulo,
+  url: site.url,
+  image: ogImagem,
+  logo: new URL('/apple-touch-icon.png', site.url).href,
+  telephone: contato.telefoneE164,
+  email: contato.email,
+  address: endereco,
+  location: {
+    '@type': 'Place',
+    name: local.nome,
+    address: endereco,
+    hasMap: local.mapsLink,
+  },
+  hasMap: local.mapsLink,
+  areaServed: { '@type': 'City', name: `${local.cidade}, ${local.uf}` },
+  openingHoursSpecification: local.horariosSchema.map((h) => ({
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: h.dias.map((d) => `https://schema.org/${d}`),
+    opens: h.abre,
+    closes: h.fecha,
+  })),
+  paymentAccepted: 'Dinheiro, Pix, Cartão de crédito',
+  currenciesAccepted: 'BRL',
+  sameAs: [contato.instagramLink],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Procedimentos',
+    itemListElement: procedimentos.map((p) => ({
+      '@type': 'Offer',
+      itemOffered: {
+        '@type': 'Service',
+        name: p.detalhe ? `${p.nome} (${p.detalhe})` : p.nome,
+        description: p.descricao,
+      },
+    })),
+  },
+};
+
+// Evita que "</script>" dentro de algum texto feche a tag antes da hora.
+const jsonLdSeguro = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+---
+
+<!doctype html>
+<html lang="pt-BR" class="sem-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonico} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content={pessoa.nome} />
+    <meta name="theme-color" content={site.corTema} />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="geo.region" content="BR-SP" />
+    <meta name="geo.placename" content={local.cidade} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap"
+    />
+
+    <!-- Open Graph (WhatsApp, Instagram, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={site.locale} />
+    <meta property="og:site_name" content={pessoa.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={ogImagem} />
+    <meta property="og:image:secure_url" content={ogImagem} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={site.ogImagemAlt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={ogImagem} />
+    <meta name="twitter:image:alt" content={site.ogImagemAlt} />
+
+    <script is:inline type="application/ld+json" set:html={jsonLdSeguro} />
+
+    {
+      tokenAnalytics && (
+        <script
+          is:inline
+          defer
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: tokenAnalytics })}
+        />
+      )
+    }
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

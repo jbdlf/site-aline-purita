@@ -1,0 +1,45 @@
+---
+/**
+ * Mostra a foto real de src/assets/fotos/<nome>.(jpg|jpeg|png|webp), otimizada em AVIF/WebP,
+ * ou a ilustração SVG do Protótipo C enquanto a foto não existir.
+ */
+import { Picture } from 'astro:assets';
+import FotoPlaceholder, { type TipoPlaceholder } from './FotoPlaceholder.astro';
+import { foto, FORMATOS } from '../lib/fotos';
+
+interface Props {
+  nome: string;
+  placeholder: TipoPlaceholder;
+  alt: string;
+  larguras: readonly number[];
+  sizes: string;
+  carregamento?: 'eager' | 'lazy';
+  prioridade?: boolean;
+}
+
+const { nome, placeholder, alt, larguras, sizes, carregamento = 'lazy', prioridade = false } = Astro.props;
+const imagem = foto(nome);
+// Nunca pedir largura maior que a original (evita upscale).
+const widths = imagem ? larguras.filter((l) => l <= imagem.width) : [];
+if (imagem && widths.length === 0) widths.push(imagem.width);
+---
+
+{
+  imagem ? (
+    <Picture
+      src={imagem}
+      alt={alt}
+      formats={[...FORMATOS]}
+      fallbackFormat="jpg"
+      widths={widths}
+      sizes={sizes}
+      loading={carregamento}
+      decoding={carregamento === 'eager' ? 'sync' : 'async'}
+      fetchpriority={prioridade ? 'high' : 'auto'}
+      class="foto-real"
+      pictureAttributes={{ class: 'foto-quadro' }}
+    />
+  ) : (
+    <FotoPlaceholder tipo={placeholder} />
+  )
+}

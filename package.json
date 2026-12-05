@@ -1,0 +1,25 @@
+{
+  "name": "site-aline-purita",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cartão de visitas digital da Dra. Aline Purita — Estética Biocelular (Astro estático para Cloudflare Pages).",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "og": "node scripts/gerar-og-image.mjs"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "dependencies": {
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6"
+  }
+}

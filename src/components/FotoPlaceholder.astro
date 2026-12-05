@@ -1,0 +1,222 @@
+---
+/**
+ * Ilustrações SVG do Protótipo C, usadas enquanto a foto real correspondente
+ * não estiver em src/assets/fotos/. Cada tipo aparece uma única vez na página,
+ * por isso os ids de gradiente e filtro são fixos e únicos.
+ */
+export type TipoPlaceholder =
+  | 'cena-1'
+  | 'cena-2'
+  | 'cena-3'
+  | 'cena-4'
+  | 'avatar'
+  | 'sobre'
+  | 'espaco-1'
+  | 'espaco-2'
+  | 'espaco-3'
+  | 'banner-procedimentos'
+  | 'banner-sobre'
+  | 'banner-local'
+  | 'banner-faq';
+
+interface Props {
+  tipo: TipoPlaceholder;
+}
+
+const { tipo } = Astro.props;
+---
+
+{tipo === 'cena-1' && (
+  <svg class="placeholder" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="c1a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9E4DF"/><stop offset=".55" stop-color="#F2CFCB"/><stop offset="1" stop-color="#E9BAB9"/></linearGradient>
+      <radialGradient id="c1b" cx=".78" cy=".2" r=".6"><stop offset="0" stop-color="#FFF8F1" stop-opacity=".95"/><stop offset="1" stop-color="#FFF8F1" stop-opacity="0"/></radialGradient>
+      <filter id="bl1"><feGaussianBlur stdDeviation="14"/></filter>
+    </defs>
+    <rect width="600" height="400" fill="url(#c1a)"/>
+    <rect width="600" height="400" fill="url(#c1b)"/>
+    <g opacity=".42" filter="url(#bl1)" fill="#FFFDF9">
+      <polygon points="420,-20 500,-20 250,420 150,420"/>
+      <polygon points="530,-20 580,-20 360,420 300,420"/>
+      <polygon points="610,-20 640,-20 450,420 420,420"/>
+    </g>
+    <path d="M-20 300 C 120 240, 230 330, 360 280 S 560 230, 640 270 L 640 420 L -20 420 Z" fill="#F7DCD7" opacity=".85"/>
+    <path d="M-20 335 C 140 300, 250 370, 400 330 S 580 300, 640 320 L 640 420 L -20 420 Z" fill="#FBEAE6"/>
+    <ellipse cx="110" cy="120" rx="70" ry="70" fill="#FFFFFF" opacity=".28" filter="url(#bl1)"/>
+  </svg>
+)}
+
+{tipo === 'cena-2' && (
+  <svg class="placeholder" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="c2a" cx=".35" cy=".45" r=".85"><stop offset="0" stop-color="#FCEEE8"/><stop offset=".6" stop-color="#F1D3C9"/><stop offset="1" stop-color="#E2B6AE"/></radialGradient>
+      <filter id="bl2"><feGaussianBlur stdDeviation="2.2"/></filter>
+      <filter id="bl2b"><feGaussianBlur stdDeviation="18"/></filter>
+    </defs>
+    <rect width="600" height="400" fill="url(#c2a)"/>
+    <circle cx="200" cy="180" r="120" fill="#FFF6F1" opacity=".55" filter="url(#bl2b)"/>
+    <g fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity=".55" filter="url(#bl2)">
+      <path d="M-20 110 C 120 70, 240 160, 380 110 S 560 60, 640 100"/>
+      <path d="M-20 150 C 120 110, 240 200, 380 150 S 560 100, 640 140"/>
+      <path d="M-20 190 C 120 150, 240 240, 380 190 S 560 140, 640 180"/>
+      <path d="M-20 230 C 120 190, 240 280, 380 230 S 560 180, 640 220"/>
+      <path d="M-20 270 C 120 230, 240 320, 380 270 S 560 220, 640 260"/>
+      <path d="M-20 310 C 120 270, 240 360, 380 310 S 560 260, 640 300"/>
+    </g>
+    <g fill="#FFFFFF">
+      <ellipse cx="455" cy="120" rx="14" ry="18" opacity=".55"/>
+      <ellipse cx="451" cy="114" rx="4" ry="5" opacity=".9"/>
+      <ellipse cx="510" cy="190" rx="9" ry="12" opacity=".5"/>
+      <ellipse cx="395" cy="215" rx="7" ry="9" opacity=".45"/>
+      <ellipse cx="540" cy="90" rx="5" ry="7" opacity=".5"/>
+    </g>
+  </svg>
+)}
+
+{tipo === 'cena-3' && (
+  <svg class="placeholder" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="c3a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8EDE4"/><stop offset="1" stop-color="#EBD5C8"/></linearGradient>
+      <filter id="bl3"><feGaussianBlur stdDeviation="7"/></filter>
+      <filter id="bl3b"><feGaussianBlur stdDeviation="22"/></filter>
+    </defs>
+    <rect width="600" height="400" fill="url(#c3a)"/>
+    <circle cx="470" cy="90" r="110" fill="#FFFBF5" opacity=".7" filter="url(#bl3b)"/>
+    <g fill="#D9B2A9" opacity=".38" filter="url(#bl3)">
+      <ellipse cx="120" cy="80" rx="80" ry="22" transform="rotate(-28 120 80)"/>
+      <ellipse cx="190" cy="150" rx="90" ry="24" transform="rotate(-12 190 150)"/>
+      <ellipse cx="90" cy="190" rx="70" ry="20" transform="rotate(-40 90 190)"/>
+      <ellipse cx="250" cy="60" rx="60" ry="18" transform="rotate(20 250 60)"/>
+      <path d="M40 -10 C 140 90, 220 170, 330 220" stroke="#D9B2A9" stroke-width="6" fill="none"/>
+    </g>
+    <path d="M360 400 L 360 300 Q 360 250, 420 250 L 520 250 Q 580 250, 580 300 L 580 400 Z" fill="#F3E1D8"/>
+    <ellipse cx="470" cy="250" rx="110" ry="10" fill="#E8CFC3" opacity=".7"/>
+    <path d="M455 250 C 450 200, 470 170, 500 150" stroke="#C99C8F" stroke-width="2" fill="none" opacity=".6"/>
+    <ellipse cx="503" cy="150" rx="18" ry="7" transform="rotate(-35 503 150)" fill="#D4AA9E" opacity=".6"/>
+    <ellipse cx="470" cy="190" rx="16" ry="6" transform="rotate(30 470 190)" fill="#D4AA9E" opacity=".5"/>
+  </svg>
+)}
+
+{tipo === 'cena-4' && (
+  <svg class="placeholder" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="c4a" x1="0" y1="0" x2="1" y2=".6"><stop offset="0" stop-color="#EDC3C6"/><stop offset=".55" stop-color="#F5DAD8"/><stop offset="1" stop-color="#FBEDEA"/></linearGradient>
+      <linearGradient id="c4b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".7"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+      <linearGradient id="c4c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E3AFB4"/><stop offset="1" stop-color="#F2CDCC"/></linearGradient>
+      <filter id="bl4"><feGaussianBlur stdDeviation="16"/></filter>
+    </defs>
+    <rect width="600" height="400" fill="url(#c4a)"/>
+    <circle cx="430" cy="140" r="78" fill="#FFF4EF" opacity=".75" filter="url(#bl4)"/>
+    <path d="M-20 210 C 90 150, 180 260, 300 200 S 500 120, 640 190 L 640 260 C 520 200, 400 290, 290 260 S 90 230, -20 280 Z" fill="url(#c4c)" opacity=".55"/>
+    <path d="M-20 250 C 110 200, 200 300, 330 250 S 520 190, 640 240 L 640 300 C 520 250, 400 330, 290 300 S 90 270, -20 320 Z" fill="url(#c4b)"/>
+    <path d="M-20 300 C 120 270, 230 340, 360 300 S 560 260, 640 290 L 640 420 L -20 420 Z" fill="#FBEBE8" opacity=".9"/>
+  </svg>
+)}
+
+{tipo === 'avatar' && (
+  <svg class="placeholder" viewBox="0 0 136 136" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="av-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBE9E6"/><stop offset="1" stop-color="#EFCACB"/></linearGradient>
+      <linearGradient id="av-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6B8B5"/><stop offset="1" stop-color="#D99EA2"/></linearGradient>
+      <radialGradient id="av-luz" cx=".75" cy=".15" r=".6"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="136" height="136" fill="url(#av-bg)"/>
+    <rect width="136" height="136" fill="url(#av-luz)"/>
+    <path d="M38 64 C 34 36, 54 22, 70 23 C 90 24, 102 40, 98 64 C 97 80, 103 92, 108 100 L 30 100 C 36 90, 40 80, 38 64 Z" fill="#D8A3A3" opacity=".55"/>
+    <ellipse cx="68" cy="58" rx="19" ry="23" fill="#F4D7D0"/>
+    <path d="M49 54 C 50 36, 64 31, 76 34 C 86 37, 90 46, 88 54 C 80 44, 64 42, 49 54 Z" fill="#CC9190" opacity=".75"/>
+    <path d="M28 136 C 30 104, 48 90, 68 90 C 88 90, 106 104, 108 136 Z" fill="url(#av-p)"/>
+    <path d="M60 79 L 60 92 C 64 96, 72 96, 76 92 L 76 79" fill="#F0CFC8"/>
+    <path d="M50 102 C 58 112, 78 112, 86 102" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="1.2" fill="none"/>
+  </svg>
+)}
+
+{tipo === 'sobre' && (
+  <svg class="placeholder" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="fs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBEDE9"/><stop offset="1" stop-color="#EBC6C6"/></linearGradient></defs>
+    <rect width="320" height="180" fill="url(#fs)"/>
+    <circle cx="250" cy="40" r="70" fill="#FFFFFF" opacity=".35"/>
+    <ellipse cx="150" cy="78" rx="24" ry="29" fill="#F6DAD2"/>
+    <path d="M124 76 C 122 48, 140 40, 152 41 C 172 43, 180 58, 175 80 C 166 64, 142 62, 124 76 Z" fill="#C89090" opacity=".7"/>
+    <path d="M96 180 C 100 140, 124 124, 150 124 C 176 124, 200 140, 204 180 Z" fill="#FFFFFF" opacity=".85"/>
+    <path d="M140 104 L 140 124 C 145 129, 155 129, 160 124 L 160 104" fill="#F0D2C9"/>
+  </svg>
+)}
+
+{tipo === 'espaco-1' && (
+  <svg class="placeholder" viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <rect width="240" height="180" fill="#F5E4DC"/>
+    <rect x="140" y="20" width="70" height="100" rx="35" fill="#FFFFFF" opacity=".6"/>
+    <path d="M30 150 L 30 112 Q 30 96, 46 96 L 120 96 Q 136 96, 136 112 L 136 150 Z" fill="#E8C7BE"/>
+    <rect x="24" y="148" width="118" height="8" rx="4" fill="#D7AFA5"/>
+    <circle cx="180" cy="140" r="16" fill="#E3BDB6"/><path d="M180 124 C 176 104, 188 92, 196 88" stroke="#C49A8E" stroke-width="2" fill="none"/>
+  </svg>
+)}
+
+{tipo === 'espaco-2' && (
+  <svg class="placeholder" viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <rect width="240" height="180" fill="#F7E9E8"/>
+    <polygon points="150,0 200,0 120,180 70,180" fill="#FFFFFF" opacity=".5"/>
+    <path d="M20 130 L 190 118 Q 210 116, 212 128 L 212 136 L 20 146 Z" fill="#EBCACB"/>
+    <rect x="40" y="140" width="6" height="30" fill="#D5ABAE"/><rect x="180" y="132" width="6" height="36" fill="#D5ABAE"/>
+    <circle cx="60" cy="60" r="10" fill="#FFFFFF" opacity=".8"/>
+  </svg>
+)}
+
+{tipo === 'espaco-3' && (
+  <svg class="placeholder" viewBox="0 0 240 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <rect width="240" height="180" fill="#F2E2D7"/>
+    <rect x="60" y="60" width="34" height="80" rx="10" fill="#FFFFFF" opacity=".85"/>
+    <rect x="70" y="48" width="14" height="14" rx="3" fill="#D9B7AA"/>
+    <rect x="110" y="84" width="40" height="56" rx="12" fill="#EBCACB"/>
+    <rect x="166" y="96" width="26" height="44" rx="8" fill="#FFFFFF" opacity=".7"/>
+    <rect x="40" y="140" width="170" height="6" rx="3" fill="#D9B7AA"/>
+  </svg>
+)}
+
+{tipo === 'banner-procedimentos' && (
+  <svg class="placeholder" viewBox="0 0 104 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs><radialGradient id="f1" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#FCEDE8"/><stop offset="1" stop-color="#E7B5B6"/></radialGradient></defs>
+    <rect width="104" height="104" fill="url(#f1)"/>
+    <path d="M62 14 C 44 16, 36 30, 38 46 C 39 52, 34 56, 33 60 C 32 63, 37 63, 38 65 C 36 68, 40 70, 40 72 C 38 76, 42 80, 48 80 C 54 80, 58 84, 58 104" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity=".95"/>
+    <circle cx="74" cy="34" r="6" fill="#FFFFFF" opacity=".55"/>
+    <circle cx="84" cy="56" r="3.5" fill="#FFFFFF" opacity=".6"/>
+    <circle cx="72" cy="70" r="2.5" fill="#FFFFFF" opacity=".7"/>
+  </svg>
+)}
+
+{tipo === 'banner-sobre' && (
+  <svg class="placeholder" viewBox="0 0 104 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E6DA"/><stop offset="1" stop-color="#DDBBA8"/></linearGradient></defs>
+    <rect width="104" height="104" fill="url(#f2)"/>
+    <ellipse cx="52" cy="44" rx="15" ry="18" fill="#F6DDD2"/>
+    <path d="M36 44 C 34 26, 46 20, 54 21 C 66 22, 72 32, 68 46 C 62 36, 48 34, 36 44 Z" fill="#B98A7C" opacity=".75"/>
+    <path d="M22 104 C 24 80, 38 70, 52 70 C 66 70, 80 80, 82 104 Z" fill="#FFFFFF" opacity=".8"/>
+    <path d="M46 62 L 46 72 C 49 75, 55 75, 58 72 L 58 62" fill="#F1D4C8"/>
+  </svg>
+)}
+
+{tipo === 'banner-local' && (
+  <svg class="placeholder" viewBox="0 0 104 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <rect width="104" height="104" fill="#F3DCDB"/>
+    <g stroke="#FFFFFF" stroke-width="5" opacity=".85" fill="none">
+      <path d="M-4 30 L 108 52"/><path d="M30 -4 L 44 108"/><path d="M-4 84 L 108 70"/><path d="M78 -4 L 70 108"/>
+    </g>
+    <g stroke="#FFFFFF" stroke-width="2" opacity=".55" fill="none"><path d="M-4 58 L 60 104"/><path d="M60 -4 L 108 40"/></g>
+    <path d="M56 26 C 46 26, 40 33, 40 41 C 40 52, 56 64, 56 64 C 56 64, 72 52, 72 41 C 72 33, 66 26, 56 26 Z" fill="#CF7481"/>
+    <circle cx="56" cy="41" r="5" fill="#FFFFFF"/>
+    <ellipse cx="56" cy="68" rx="10" ry="2.6" fill="#B98586" opacity=".3"/>
+  </svg>
+)}
+
+{tipo === 'banner-faq' && (
+  <svg class="placeholder" viewBox="0 0 104 104" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="f4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FBF0EE"/><stop offset="1" stop-color="#EBC9CB"/></linearGradient></defs>
+    <rect width="104" height="104" fill="url(#f4)"/>
+    <circle cx="80" cy="20" r="26" fill="#FFFFFF" opacity=".4"/>
+    <path d="M24 30 H 70 Q 78 30, 78 38 V 58 Q 78 66, 70 66 H 44 L 32 76 V 66 H 24 Q 16 66, 16 58 V 38 Q 16 30, 24 30 Z" fill="#FFFFFF" opacity=".9"/>
+    <path d="M40 43 C 40 38, 54 37, 54 44 C 54 49, 47 49, 47 54" fill="none" stroke="#CF7481" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="47" cy="59.5" r="1.8" fill="#CF7481"/>
+    <path d="M62 74 H 82 Q 88 74, 88 80 V 88 Q 88 94, 82 94 H 80 V 100 L 72 94 H 62 Q 56 94, 56 88 V 80 Q 56 74, 62 74 Z" fill="#CF7481" opacity=".35"/>
+  </svg>
+)}

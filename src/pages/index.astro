@@ -1,0 +1,236 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Icones from '../components/Icones.astro';
+import SlideshowTopo from '../components/SlideshowTopo.astro';
+import PerfilHero from '../components/PerfilHero.astro';
+import BannerCard from '../components/BannerCard.astro';
+import BottomSheet from '../components/BottomSheet.astro';
+import IconesSociais from '../components/IconesSociais.astro';
+import Rodape from '../components/Rodape.astro';
+import Foto from '../components/Foto.astro';
+import type { TipoPlaceholder } from '../components/FotoPlaceholder.astro';
+import {
+  banners,
+  procedimentos,
+  notaAvaliacao,
+  sobre,
+  local,
+  contato,
+  faq,
+  pessoa,
+} from '../data/site';
+import { LARGURAS } from '../lib/fotos';
+---
+
+<Layout>
+  <Icones />
+
+  <div class="pagina" id="pagina">
+    <a class="pular" href="#principal">Pular para o conteúdo</a>
+    <SlideshowTopo />
+
+    <main class="conteudo" id="principal" tabindex="-1">
+      <PerfilHero />
+
+      <nav class="banners" aria-label="Seções">
+        {banners.map((b) => <BannerCard banner={b} />)}
+      </nav>
+
+      <IconesSociais />
+      <Rodape />
+    </main>
+  </div>
+
+  <!-- ============ Folhas deslizantes ============ -->
+  <div class="fundo-modal" id="fundo-modal" aria-hidden="true"></div>
+
+  <BottomSheet id="procedimentos" eyebrow="Tratamentos" titulo="Procedimentos & Estética Biocelular">
+    <p>
+      Protocolos pensados para devolver viço, firmeza e estrutura com resultado discreto, respeitando os traços e o tempo
+      de cada pele.
+    </p>
+    <ul class="lista-proc">
+      {
+        procedimentos.map((p) => (
+          <li class="proc">
+            <span class="ic" aria-hidden="true">
+              <svg><use href={`#i-${p.icone}`} /></svg>
+            </span>
+            <div>
+              <strong>
+                {p.nome}
+                {p.detalhe && <em> ({p.detalhe})</em>}
+              </strong>
+              <span>{p.descricao}</span>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="nota">
+      <svg aria-hidden="true"><use href="#i-info"></use></svg>
+      <span>{notaAvaliacao}</span>
+    </div>
+    <a class="cta mini" href={contato.whatsappLink} target="_blank" rel="noopener noreferrer" data-wa>
+      <svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Agendar avaliação</span>
+    </a>
+  </BottomSheet>
+
+  <BottomSheet id="sobre" eyebrow="A profissional" titulo="Conheça a Dra. Aline">
+    <div class="foto-sec">
+      <Foto
+        nome="sobre"
+        placeholder="sobre"
+        alt={`${pessoa.nome} no ${local.nome}`}
+        larguras={LARGURAS.sobre}
+        sizes="(min-width: 860px) 520px, calc(100vw - 40px)"
+      />
+    </div>
+    <p>{sobre.introducao}</p>
+    <div class="chips">
+      <span class="chip"><b>{sobre.atendimentos}</b> atendimentos</span>
+      <span class="chip">{pessoa.registro}</span>
+      <span class="chip">{local.nome} · {local.cidade}/{local.uf}</span>
+    </div>
+
+    <h3>Formação</h3>
+    <ul class="formacao">
+      {
+        sobre.formacao.map((f) => (
+          <li>
+            <svg aria-hidden="true"><use href="#i-diploma" /></svg>
+            <span>
+              <small>Pós-graduação</small>
+              {f}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3>Filosofia de trabalho</h3>
+    <ul class="pilares">
+      {
+        sobre.filosofia.map((item, i) => (
+          <li>
+            <span class="n">{i + 1}</span>
+            <div>
+              <b>{item.titulo}</b>
+              {item.texto}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3>O {local.nome}</h3>
+    <div class="galeria" tabindex="0" role="region" aria-label={`Fotos do ${local.nome} (deslize para o lado)`}>
+      {
+        sobre.galeria.map((g) => (
+          <figure>
+            <Foto
+              nome={g.foto}
+              placeholder={g.foto as TipoPlaceholder}
+              alt={`${g.legenda} do ${local.nome}`}
+              larguras={LARGURAS.espaco}
+              sizes="(min-width: 860px) 330px, 76vw"
+            />
+            <figcaption>{g.legenda}</figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <a class="cta mini" href={contato.whatsappLink} target="_blank" rel="noopener noreferrer" data-wa>
+      <svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Conversar com a Dra. Aline</span>
+    </a>
+  </BottomSheet>
+
+  <BottomSheet id="onde-atende" eyebrow="Visite" titulo={`Onde Atende — ${local.nome}`}>
+    <div class="endereco">
+      <span class="ic" aria-hidden="true"><svg><use href="#i-pin"></use></svg></span>
+      <address>
+        <strong>{local.nome}</strong>
+        <span>{local.rua} – {local.bairro}</span>
+        <span>{local.cidade}/{local.uf} · CEP {local.cep}</span>
+      </address>
+    </div>
+    <div class="botoes-2">
+      <a class="btn-sec" href={local.mapsLink} target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"><use href="#i-pin"></use></svg>Google Maps
+      </a>
+      <a class="btn-sec" href={local.wazeLink} target="_blank" rel="noopener noreferrer">
+        <svg aria-hidden="true"><use href="#i-nav"></use></svg>Waze
+      </a>
+    </div>
+
+    <h3>Horários</h3>
+    <ul class="horarios">
+      {
+        local.horarios.map((h) => (
+          <li>
+            <span>{h.dias}</span>
+            <b>{h.horas}</b>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h3>Contato</h3>
+    <ul class="contatos">
+      <li>
+        <a href={contato.telefoneLink}>
+          <svg aria-hidden="true"><use href="#i-tel"></use></svg>
+          <span><small>Telefone e WhatsApp</small>{contato.telefoneExibicao}</span>
+        </a>
+      </li>
+      <li>
+        <a href={contato.emailLink}>
+          <svg aria-hidden="true"><use href="#i-mail"></use></svg>
+          <span><small>E-mail</small>{contato.email}</span>
+        </a>
+      </li>
+      <li>
+        <a href={contato.instagramLink} target="_blank" rel="noopener noreferrer">
+          <svg aria-hidden="true"><use href="#i-ig"></use></svg>
+          <span><small>Instagram</small>{contato.instagramUsuario}</span>
+        </a>
+      </li>
+    </ul>
+
+    <a class="btn-sec largo" href={contato.vcfCaminho} download={contato.vcfArquivo} type="text/vcard" data-vcf>
+      <svg aria-hidden="true"><use href="#i-down"></use></svg>Salvar contato na agenda (.vcf)
+    </a>
+    <a class="cta mini" href={contato.whatsappLink} target="_blank" rel="noopener noreferrer" data-wa>
+      <svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Agendar horário</span>
+    </a>
+  </BottomSheet>
+
+  <BottomSheet id="duvidas" eyebrow="Dúvidas" titulo="Perguntas Frequentes & Avaliação">
+    <div class="faq">
+      {
+        faq.map((item, i) => (
+          <details open={i === 0}>
+            <summary>{item.pergunta}</summary>
+            <p>{item.resposta}</p>
+          </details>
+        ))
+      }
+    </div>
+    <div class="nota">
+      <svg aria-hidden="true"><use href="#i-info"></use></svg>
+      <span>{notaAvaliacao}</span>
+    </div>
+    <a class="cta mini" href={contato.whatsappLink} target="_blank" rel="noopener noreferrer" data-wa>
+      <svg aria-hidden="true"><use href="#i-wa"></use></svg><span>Agendar minha avaliação</span>
+    </a>
+  </BottomSheet>
+
+  <!-- ============ Toast ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="ic" aria-hidden="true"><svg><use href="#i-check"></use></svg></span>
+    <div><b id="toast-titulo"></b><span id="toast-texto"></span></div>
+  </div>
+
+  <script src="../scripts/app.ts"></script>
+</Layout>

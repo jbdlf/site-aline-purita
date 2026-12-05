@@ -1,0 +1,33 @@
+---
+import Foto from './Foto.astro';
+import { pessoa, contato, local } from '../data/site';
+import { LARGURAS } from '../lib/fotos';
+---
+
+<section class="perfil" aria-labelledby="nome">
+  <div class="avatar">
+    <Foto
+      nome="perfil"
+      placeholder="avatar"
+      alt={`Retrato da ${pessoa.nome}`}
+      larguras={LARGURAS.avatar}
+      sizes="136px"
+      carregamento="eager"
+    />
+  </div>
+
+  <h1 class="nome" id="nome"><em>{pessoa.tratamento}</em> {pessoa.prenome} {pessoa.sobrenome}</h1>
+  <p class="funcao">{pessoa.subtitulo}</p>
+  <p class="ident">
+    <span>{pessoa.profissao}</span><i aria-hidden="true"></i><span>{pessoa.registro}</span>
+  </p>
+  <p class="local-curto">
+    <a href={contato.instagramLink} target="_blank" rel="noopener noreferrer">{contato.instagramUsuario}</a>{' · '}{local.nome}, {local.cidade}/{local.uf}
+  </p>
+
+  <a class="cta" href={contato.whatsappLink} target="_blank" rel="noopener noreferrer" data-wa>
+    <svg aria-hidden="true"><use href="#i-wa"></use></svg>
+    <span>Agendar horário</span>
+    <span class="sr"> pelo WhatsApp (abre em nova aba)</span>
+  </a>
+</section>
