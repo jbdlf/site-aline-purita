@@ -120,9 +120,22 @@ export const procedimentos: Procedimento[] = [
     icone: 'suave',
   },
   {
-    nome: 'Limpeza de Pele',
+    nome: 'Tratamento de Manchas e Melasma',
     descricao:
-      'Higienização profunda, extração e hidratação para uma pele limpa, equilibrada e preparada para outros cuidados.',
+      'Protocolos focados no controle de manchas e melasma, buscando uniformizar o tom e cuidar da saúde da pele a longo prazo.',
+    icone: 'gota',
+  },
+  {
+    nome: 'Peelings Clareadores e de Retração',
+    descricao:
+      'Renovação celular controlada com ativos clareadores e estímulo à firmeza, indicada conforme a necessidade de cada pele.',
+    icone: 'brilho',
+  },
+  {
+    nome: 'Limpeza de Pele',
+    detalhe: 'Tradicional, Clareadora e Rejuvenescedora',
+    descricao:
+      'Higienização profunda com opções de limpeza de pele clareadora e limpeza de pele rejuvenescedora com toxina botulínica.',
     icone: 'espuma',
   },
   {
@@ -138,7 +151,7 @@ export const notaAvaliacao =
 
 export const sobre = {
   introducao:
-    'Enfermeira esteticista dedicada à estética biocelular, a Dra. Aline une formação sólida e olhar atento a cada pele, para que se note a sua beleza descansada, e não o procedimento.',
+    'Dedicada à estética biocelular, a Dra. Aline une formação sólida e olhar atento a cada pele, para que se note a sua beleza descansada, e não o procedimento.',
   atendimentos: '+1.300',
   formacao: [
     'Estética Regenerativa',
@@ -213,7 +226,7 @@ export const banners: Banner[] = [
     folha: 'procedimentos',
     eyebrow: 'Tratamentos',
     titulo: 'Procedimentos & Estética Biocelular',
-    linha: 'Preenchimento, ultrassom microfocado, bioestimuladores e mais',
+    linha: 'Preenchimento, ultrassom, melasma, peelings, limpeza e mais',
     foto: 'banner-1',
     placeholder: 'banner-procedimentos',
     fundo: 'rose',
