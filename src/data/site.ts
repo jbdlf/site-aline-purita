@@ -11,7 +11,7 @@ export const site = {
   url: 'https://alinepurita.com.br',
   titulo: 'Dra. Aline Purita · Estética Biocelular · Jaú/SP',
   descricao:
-    'Dra. Aline Purita, Enfermeira Esteticista (COREN-SP 369451) em Jaú/SP. Estética biocelular, preenchimento facial, ultrassom microfocado, bioestimuladores de colágeno e protocolos personalizados no Instituto Roma.',
+    'Dra. Aline Purita — Estética Biocelular (COREN-SP 369451) em Jaú/SP. Preenchimento facial, ultrassom microfocado, tratamento de manchas e melasma, peelings, bioestimuladores de colágeno e protocolos personalizados.',
   ogImagem: '/og-image.png',
   ogImagemAlt: 'Dra. Aline Purita · Estética Biocelular · Jaú/SP',
   locale: 'pt_BR',
@@ -24,11 +24,11 @@ export const pessoa = {
   sobrenome: 'Purita',
   tratamento: 'Dra.',
   subtitulo: 'Estética Biocelular',
-  profissao: 'Enfermeira Esteticista',
+  profissao: '',
   registro: 'COREN-SP 369451',
-  /** Linha de identificação profissional exibida no topo e no rodapé (COFEN). */
-  identificacao: 'Enfermeira Esteticista · COREN-SP 369451',
-  cargoVcard: 'Enfermeira Esteticista - Estética Biocelular',
+  /** Linha de identificação profissional exibida no rodapé. */
+  identificacao: 'COREN-SP 369451',
+  cargoVcard: 'Estética Biocelular',
 } as const;
 
 export const contato = {
