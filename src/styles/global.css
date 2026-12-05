@@ -210,6 +210,24 @@ address { font-style: normal; }
 .cta:active { transform: translateY(0) scale(.985); box-shadow: 0 5px 16px rgba(152,63,78,.34); }
 .cta.mini { height: 52px; max-width: none; font-size: 13.5px; margin-top: 20px; }
 
+.cta-vip {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  width: 100%; max-width: 320px; height: 48px;
+  margin: 10px auto 0;
+  border-radius: 9999px;
+  background: var(--branco);
+  border: 1px solid #E8C6CA;
+  color: var(--cacau);
+  font-size: 13.5px; font-weight: 700; letter-spacing: .04em;
+  box-shadow: 0 4px 14px rgba(43,20,21,.05);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s, background .25s;
+}
+.cta-vip .vip-ic { width: 17px; height: 17px; flex: none; color: #983F4E; }
+.cta-vip .vip-seta { width: 14px; height: 14px; flex: none; color: #983F4E; transition: transform .25s var(--ease); }
+.cta-vip:hover { transform: translateY(-1px); background: #FFF4F5; border-color: var(--rose); box-shadow: 0 8px 20px rgba(152,63,78,.14); }
+.cta-vip:hover .vip-seta { transform: translateX(2px); }
+.cta-vip:active { transform: translateY(0) scale(.99); }
+
 /* ============ Banners ============ */
 .banners { display: grid; gap: 12px; margin-top: 26px; }
 .banner {
