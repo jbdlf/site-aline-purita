@@ -9,8 +9,11 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin
 
-# Prévias *.pages.dev não entram no Google (evita conteúdo duplicado)
+# Prévias *.pages.dev e *.workers.dev não entram no Google (evita conteúdo duplicado)
 https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:project.:account.workers.dev/*
   X-Robots-Tag: noindex
 
 # Arquivos com hash no nome (CSS, JS e imagens otimizadas): cache de 1 ano
